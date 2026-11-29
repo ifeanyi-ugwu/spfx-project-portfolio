@@ -1,0 +1,31 @@
+/* A stand-in SharePoint page around the web part. Only the web part uses Fluent tokens. */
+:root { color-scheme: light; --page: #faf9f8; --suite: #0f6cbd; --line: #e1dfdd; --ink: #242424; --muted: #616161; --panel: #fff; }
+:root[data-theme='dark'] { color-scheme: dark; --page: #1b1a19; --suite: #1f1f1f; --line: #3b3a39; --ink: #f3f2f1; --muted: #c8c6c4; --panel: #292929; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif; }
+.suite { height: 48px; background: var(--suite); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-weight: 600; font-size: 14px; }
+.suite .grow { flex: 1; }
+.site { display: flex; align-items: center; gap: 14px; padding: 16px 24px 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+.logo { width: 40px; height: 40px; border-radius: 6px; background: #0f6cbd; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.site h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.site nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.site nav span { padding: 8px 0 10px; }
+.site nav .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 #0f6cbd; }
+.bench { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.bench label { display: flex; gap: 6px; align-items: center; }
+.bench select { font: inherit; padding: 2px 4px; }
+.canvas { max-width: 1236px; margin: 0 auto; padding: 24px 16px 64px; }
+.canvas h2.page { margin: 4px 8px 16px; font-size: 28px; line-height: 36px; font-weight: 600; }
+.section { display: grid; gap: 24px; padding: 16px; }
+.section[data-col='two'] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.section[data-col='one'] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.stub { border: 1px dashed var(--line); border-radius: 8px; padding: 16px; color: var(--muted); font-size: 12px; min-height: 240px; }
+.section[data-col='full'] .stub { display: none; }
+@media (max-width: 599px) {
+  .site, .bench { padding-left: 16px; padding-right: 16px; }
+  .site nav { display: none; }
+  .canvas { padding: 12px 0 64px; }
+  .canvas h2.page { margin: 4px 16px 8px; font-size: 24px; }
+  .section { padding: 8px 16px; grid-template-columns: minmax(0, 1fr) !important; }
+  .stub { display: none; }
+}

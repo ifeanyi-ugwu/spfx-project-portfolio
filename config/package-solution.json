@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "spfx-project-portfolio-client-side-solution",
+    "id": "024ff9dc-08d6-434f-b7cd-3476cf38f984",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "spfx-project-portfolio description"
+      },
+      "longDescription": {
+        "default": "spfx-project-portfolio description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "spfx-project-portfolio Feature",
+        "description": "The feature that activates elements of the spfx-project-portfolio solution.",
+        "id": "5e31dcee-f22d-440f-b00a-8d4ef77a8c82",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/spfx-project-portfolio.sppkg"
+  }
+}

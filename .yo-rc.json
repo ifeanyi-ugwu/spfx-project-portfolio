@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "spfx-project-portfolio",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "Portfolio",
+    "componentDescription": "Department project portfolio from a SharePoint list",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.5",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "spfx-project-portfolio",
+    "libraryId": "024ff9dc-08d6-434f-b7cd-3476cf38f984",
+    "solutionShortDescription": "spfx-project-portfolio description"
+  }
+}

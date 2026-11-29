@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "portfolio-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/portfolio/PortfolioWebPart.js",
+          "manifest": "./src/webparts/portfolio/PortfolioWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "PortfolioWebPartStrings": "lib/webparts/portfolio/loc/{locale}.js"
+  }
+}

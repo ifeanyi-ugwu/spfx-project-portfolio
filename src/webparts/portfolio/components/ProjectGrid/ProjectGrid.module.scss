@@ -1,0 +1,76 @@
+// Laid out by the web part's own width, not the viewport: a web part can sit in a ⅓ column on a
+// wide desktop. 272px minimum gives 1 column on a 370px phone and in a ⅓ column, 3 at 1,000px.
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+
+  @container portfolio (max-width: 420px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  @supports not (container-type: inline-size) {
+    :global([data-size='s']) & {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+}
+
+.cell {
+  display: grid;
+  min-width: 0;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cardOut {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+.cell[data-entering] {
+  animation: cardIn var(--durationGentle) var(--curveDecelerateMid) var(--delay, 0ms) backwards;
+
+  :global([data-motion='reduced']) & {
+    animation: fadeIn var(--durationFaster) linear var(--delay, 0ms) backwards;
+  }
+}
+
+.leaving {
+  position: absolute;
+  display: grid;
+  pointer-events: none;
+  z-index: 0;
+  animation: cardOut var(--durationFast) var(--curveAccelerateMid) forwards;
+
+  :global([data-motion='reduced']) & {
+    animation: fadeOut var(--durationFast) linear forwards;
+  }
+}

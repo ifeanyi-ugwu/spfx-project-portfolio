@@ -1,0 +1,60 @@
+.scroller {
+  margin: 0 -4px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabs {
+  width: max-content;
+  padding: 0 4px;
+}
+
+.tab {
+  scroll-snap-align: start;
+  min-height: 44px; // tabs are 44px tall on every pointer, so the row doesn't jump between devices
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  font-weight: var(--fontWeightSemibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &[data-tone='success'] {
+    background: var(--colorStatusSuccessForeground1);
+  }
+  &[data-tone='warning'] {
+    background: var(--colorStatusWarningForeground1);
+  }
+  &[data-tone='danger'] {
+    background: var(--colorStatusDangerForeground1);
+  }
+  &[data-tone='brand'] {
+    background: var(--colorNeutralStroke1);
+  }
+}

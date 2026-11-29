@@ -1,0 +1,9 @@
+.badge {
+  font-weight: var(--fontWeightSemibold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--durationGentle) var(--curveEasyEase),
+    color var(--durationGentle) var(--curveEasyEase),
+    border-color var(--durationGentle) var(--curveEasyEase);
+}

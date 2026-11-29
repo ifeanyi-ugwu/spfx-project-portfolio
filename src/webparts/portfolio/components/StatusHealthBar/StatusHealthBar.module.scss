@@ -1,0 +1,29 @@
+.health {
+  display: flex;
+  height: 6px;
+  gap: 2px;
+  margin: 2px 0 4px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--colorNeutralStroke3);
+}
+
+.segment {
+  display: block;
+  flex-basis: 0;
+  min-width: 0;
+  transition: flex-grow var(--durationUltraSlow) var(--curveDecelerateMid);
+
+  &[data-tone='success'] {
+    background: var(--colorStatusSuccessForeground1);
+  }
+  &[data-tone='warning'] {
+    background: var(--colorStatusWarningForeground1);
+  }
+  &[data-tone='danger'] {
+    background: var(--colorStatusDangerForeground1);
+  }
+  &[data-tone='brand'] {
+    background: var(--colorNeutralStroke1);
+  }
+}

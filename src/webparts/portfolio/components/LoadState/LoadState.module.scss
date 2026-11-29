@@ -1,0 +1,111 @@
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 16px;
+
+  @container portfolio (max-width: 420px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.skeletonCard {
+  display: grid;
+  gap: 12px;
+  padding: var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow4);
+  border: 1px solid var(--colorNeutralStroke3);
+
+  // The skeleton stops shimmering under reduced motion.
+  :global([data-motion='reduced']) & :global(.fui-SkeletonItem)::after {
+    animation: none;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w40 {
+  width: 40%;
+}
+.w60 {
+  width: 60%;
+}
+.w80 {
+  width: 80%;
+}
+.chip {
+  width: 64px;
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 40px 16px 48px;
+  text-align: center;
+
+  h3 {
+    margin: 8px 0 0;
+    font-size: var(--fontSizeBase500);
+    line-height: var(--lineHeightBase500);
+    font-weight: var(--fontWeightSemibold);
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    color: var(--colorNeutralForeground2);
+    text-wrap: pretty;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cid {
+  margin-top: 4px;
+  font-family: var(--fontFamilyMonospace);
+  font-size: var(--fontSizeBase200);
+  color: var(--colorNeutralForeground3);
+  user-select: all;
+}
+
+.illo {
+  width: 96px;
+  height: 72px;
+  color: var(--colorNeutralStroke1);
+}
+
+.accent {
+  color: var(--colorBrandForeground1);
+}
+
+.bad {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.bar {
+  margin-bottom: 12px;
+}
+
+.foot {
+  margin-top: 16px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
