@@ -25,7 +25,7 @@ npm test               # build, lint and 39 unit tests
 npm run build          # production bundle and sharepoint/solution/spfx-project-portfolio.sppkg
 ```
 
-`npm run preview` serves the components through Vite with a settings bar for every state below. The query string sets them too: `?data=throttled&saves=conflict&theme=dark&col=one&motion=reduced`.
+`npm run preview` serves the components through Vite on a stand-in SharePoint page. The **Demo** button in the corner switches between every state below. The query string sets them too: `?data=throttled&saves=conflict&theme=dark&col=one&motion=reduced`.
 
 ### On a SharePoint page
 
