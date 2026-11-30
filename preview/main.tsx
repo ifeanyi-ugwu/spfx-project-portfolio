@@ -123,12 +123,18 @@ function Bench(): React.ReactElement {
           <span className="logo">DT</span>
           <div className="site-meta">
             <span className="site-title">Digital Transformation Office</span>
-            <nav>
-              <span>Home</span>
-              <span className="on">Portfolio</span>
-              <span>Documents</span>
-              <span>Team</span>
-              <span>News</span>
+            <nav aria-label="Site">
+              {['Home', 'Portfolio', 'Documents', 'Team', 'News'].map((name) =>
+                name === 'Portfolio' ? (
+                  <a key={name} href="#" className="on" aria-current="page" onClick={(e) => e.preventDefault()}>
+                    {name}
+                  </a>
+                ) : (
+                  <a key={name} href="#" data-tip="Not part of this demo" onClick={(e) => e.preventDefault()}>
+                    {name}
+                  </a>
+                )
+              )}
             </nav>
           </div>
         </div>

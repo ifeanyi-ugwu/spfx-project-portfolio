@@ -17,13 +17,14 @@
   &[data-tone='success'] {
     background: var(--colorStatusSuccessForeground1);
   }
+  // At risk is amber, so it can't be mistaken for Off track's red.
   &[data-tone='warning'] {
-    background: var(--colorStatusWarningForeground1);
+    background: var(--colorPaletteMarigoldBackground3);
   }
   &[data-tone='danger'] {
     background: var(--colorStatusDangerForeground1);
   }
   &[data-tone='brand'] {
-    background: var(--colorNeutralStroke1);
+    background: var(--colorNeutralForeground3);
   }
 }

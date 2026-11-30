@@ -7,3 +7,10 @@
     color var(--durationGentle) var(--curveEasyEase),
     border-color var(--durationGentle) var(--curveEasyEase);
 }
+
+// Fluent's warning tint is orange, too close to the danger red. At risk uses amber instead.
+.badge.badge[data-tone='warning'] {
+  background-color: var(--colorPaletteMarigoldBackground1);
+  color: var(--colorPaletteMarigoldForeground2);
+  border-color: var(--colorPaletteMarigoldBorder1);
+}

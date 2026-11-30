@@ -69,7 +69,7 @@
     color: var(--colorStatusSuccessForeground1);
   }
   &[data-tone='warning'] {
-    color: var(--colorStatusWarningForeground1);
+    color: var(--colorPaletteMarigoldForeground2);
   }
   &[data-tone='danger'] {
     color: var(--colorStatusDangerForeground1);

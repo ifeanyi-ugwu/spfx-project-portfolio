@@ -2,13 +2,13 @@
 :root {
   color-scheme: light;
   --page: #faf9f8; --suite: #0f6cbd; --line: #e1dfdd; --ink: #242424; --muted: #616161; --panel: #fff;
-  --seg: #f3f2f1; --accent: #0f6cbd; --sbox: rgba(255, 255, 255, 0.92); --sbox-ink: #616161; --stencil: #edebe9;
+  --seg: #f3f2f1; --accent: #0f6cbd; --sbox: rgba(255, 255, 255, 0.92); --sbox-ink: #616161; --stencil: #edebe9; --hover: #f3f2f1;
   --shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --page: #1b1a19; --suite: #1f1f1f; --line: #3b3a39; --ink: #f3f2f1; --muted: #c8c6c4; --panel: #292929;
-  --seg: #1f1f1f; --accent: #479ef5; --sbox: #3d3d3d; --sbox-ink: #adadad; --stencil: #3b3a39;
+  --seg: #1f1f1f; --accent: #479ef5; --sbox: #3d3d3d; --sbox-ink: #adadad; --stencil: #3b3a39; --hover: #3b3a39;
   --shadow: 0 0 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 * { box-sizing: border-box; }
@@ -28,9 +28,27 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
 .logo { width: 40px; height: 40px; border-radius: 6px; background: #0f6cbd; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
 .site-meta { display: grid; min-width: 0; }
 .site-title { font-size: 20px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.site nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
-.site nav span { padding: 8px 0 10px; white-space: nowrap; }
-.site nav .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.site nav { display: flex; gap: 4px; margin-left: -8px; font-size: 14px; }
+.site nav a {
+  position: relative; display: block; padding: 6px 8px 10px; border-radius: 4px 4px 0 0;
+  color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+.site nav a:hover { background: var(--hover); color: var(--ink); }
+.site nav a:active { background: var(--line); }
+.site nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.site nav a::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px; background: transparent; transition: background-color 100ms ease; }
+.site nav a:hover::after { background: var(--line); }
+.site nav .on { color: var(--ink); font-weight: 600; }
+.site nav .on::after, .site nav .on:hover::after { background: var(--accent); }
+/* The other pages don't exist here, so say so rather than greying them out. */
+.site nav a[data-tip]:hover::before, .site nav a[data-tip]:focus-visible::before {
+  content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 5;
+  padding: 4px 8px; border-radius: 4px; background: var(--ink); color: var(--page);
+  font-size: 12px; line-height: 16px; font-weight: 400; white-space: nowrap; pointer-events: none;
+  animation: tip-in 150ms 300ms both ease-out;
+}
+@keyframes tip-in { from { opacity: 0; transform: translate(-50%, -2px); } }
 
 .canvas { max-width: 1236px; margin: 0 auto; padding: 24px 16px 96px; }
 .canvas h1.page { margin: 4px 8px 16px; font-size: 28px; line-height: 36px; font-weight: 600; }
@@ -44,7 +62,7 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
 
 /* ---------- demo settings: a floating button and a compact panel ---------- */
 .fab {
-  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; /* Fluent portals sit at 1000000, so the drawer still covers this */
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 14px; border-radius: 22px;
   border: 1px solid var(--line); background: var(--panel); color: var(--ink); box-shadow: var(--shadow);
   font: 600 14px/20px inherit; font-family: inherit; cursor: pointer;
