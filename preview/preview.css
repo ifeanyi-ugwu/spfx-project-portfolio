@@ -7,7 +7,7 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #1b1a19; --suite: #1f1f1f; --line: #3b3a39; --ink: #f3f2f1; --muted: #c8c6c4; --panel: #292929;
+  --page: #1b1a19; --suite: #141414; --line: #3b3a39; --ink: #f3f2f1; --muted: #c8c6c4; --panel: #292929;
   --seg: #1f1f1f; --accent: #479ef5; --sbox: #3d3d3d; --sbox-ink: #adadad; --stencil: #3b3a39; --hover: #3b3a39;
   --shadow: 0 0 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
 }
@@ -15,9 +15,9 @@
 html, body { margin: 0; background: var(--page); color: var(--ink); font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif; }
 [hidden] { display: none !important; }
 
-/* ---------- page chrome: the suite bar stays put while the page scrolls, as it does in SharePoint ---------- */
+/* ---------- page chrome: only the suite bar stays put while the page scrolls, as it does in SharePoint ---------- */
 .top { position: sticky; top: 0; z-index: 20; }
-.suite { height: 48px; background: var(--suite); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-weight: 600; font-size: 14px; }
+.suite { position: relative; z-index: 1; height: 48px; background: var(--suite); color: #fff; display: flex; align-items: center; gap: 16px; padding: 0 16px; font-weight: 600; font-size: 14px; }
 .waffle { width: 20px; height: 20px; display: grid; grid-template-columns: repeat(3, 4px); gap: 4px; place-content: center; flex: none; opacity: 0.9; }
 .waffle i { width: 4px; height: 4px; background: currentColor; border-radius: 1px; }
 .brand { white-space: nowrap; }
@@ -25,24 +25,43 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
 .sicon { display: none; margin-left: auto; width: 32px; height: 32px; place-items: center; }
 .me { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); display: grid; place-items: center; font-size: 12px; flex: none; }
 .site { display: flex; align-items: center; gap: 14px; padding: 16px 24px 0; border-bottom: 1px solid var(--line); background: var(--panel); }
+/* No hard line under the pinned bar: a soft shadow appears only once content is passing beneath it. */
+.top::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0)); transition: opacity 200ms ease; }
+.top[data-scrolled]::after { opacity: 1; }
+:root[data-theme='dark'] .top::after { background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)); }
+.site-compact {
+  position: absolute; left: 0; right: 0; top: 100%; height: 44px; padding: 0 24px;
+  display: flex; align-items: center; gap: 12px; background: var(--panel);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform 200ms cubic-bezier(0.1, 0.9, 0.2, 1), visibility 0s linear 200ms;
+}
+.site-compact[data-shown] { transform: none; visibility: visible; transition: transform 250ms cubic-bezier(0.1, 0.9, 0.2, 1), visibility 0s; }
+.site-compact .logo { width: 26px; height: 26px; border-radius: 4px; font-size: 11px; }
+.site-compact .site-title { font-size: 14px; line-height: 20px; flex: none; }
+.top .site-compact nav { margin-left: 8px; }
+.top .site-compact nav a { padding: 12px 8px; border-radius: 4px; }
+.top .site-compact nav a::after { bottom: 0; }
+.top .site-compact nav a[data-tip]:hover::before { top: calc(100% + 4px); }
+.top[data-scrolled]::after { top: calc(100% + 44px); }
 .logo { width: 40px; height: 40px; border-radius: 6px; background: #0f6cbd; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
 .site-meta { display: grid; min-width: 0; }
 .site-title { font-size: 20px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.site nav { display: flex; gap: 4px; margin-left: -8px; font-size: 14px; }
-.site nav a {
+:is(.site, .site-compact) nav { display: flex; gap: 4px; margin-left: -8px; font-size: 14px; }
+:is(.site, .site-compact) nav a {
   position: relative; display: block; padding: 6px 8px 10px; border-radius: 4px 4px 0 0;
   color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: background-color 100ms ease, color 100ms ease;
 }
-.site nav a:hover { background: var(--hover); color: var(--ink); }
-.site nav a:active { background: var(--line); }
-.site nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.site nav a::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px; background: transparent; transition: background-color 100ms ease; }
-.site nav a:hover::after { background: var(--line); }
-.site nav .on { color: var(--ink); font-weight: 600; }
-.site nav .on::after, .site nav .on:hover::after { background: var(--accent); }
+:is(.site, .site-compact) nav a:hover { background: var(--hover); color: var(--ink); }
+:is(.site, .site-compact) nav a:active { background: var(--line); }
+:is(.site, .site-compact) nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+:is(.site, .site-compact) nav a::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px; background: transparent; transition: background-color 100ms ease; }
+:is(.site, .site-compact) nav a:hover::after { background: var(--line); }
+:is(.site, .site-compact) nav .on { color: var(--ink); font-weight: 600; }
+:is(.site, .site-compact) nav .on::after, :is(.site, .site-compact) nav .on:hover::after { background: var(--accent); }
 /* The other pages don't exist here, so say so rather than greying them out. */
-.site nav a[data-tip]:hover::before, .site nav a[data-tip]:focus-visible::before {
+:is(.site, .site-compact) nav a[data-tip]:hover::before, :is(.site, .site-compact) nav a[data-tip]:focus-visible::before {
   content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); z-index: 5;
   padding: 4px 8px; border-radius: 4px; background: var(--ink); color: var(--page);
   font-size: 12px; line-height: 16px; font-weight: 400; white-space: nowrap; pointer-events: none;
@@ -69,6 +88,9 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
   transition: transform 150ms cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 .fab:active { transform: scale(0.96); }
+/* Scrolling down tucks the button away so it never sits on a card you're reading; it comes back on scroll up or a pause. */
+.fab { transition: transform 250ms cubic-bezier(0.1, 0.9, 0.2, 1), opacity 200ms ease; }
+.fab[data-away] { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
 .fab[aria-expanded='true'] { border-color: var(--accent); color: var(--accent); }
 .fab-dot { position: absolute; top: 8px; left: 28px; width: 8px; height: 8px; border-radius: 50%; background: #c50f1f; box-shadow: 0 0 0 2px var(--panel); }
 .fab:focus-visible, .seg button:focus-visible, .demo-x:focus-visible, .demo-reload:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -103,7 +125,8 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
 }
 @media (prefers-reduced-motion: reduce) {
   .demo { animation: none; }
-  .fab { transition: none; }
+  .fab, .site-compact, .site-compact[data-shown] { transition: none; }
+  .fab[data-away] { transform: none; }
 }
 
 @media (max-width: 599px) {
@@ -112,6 +135,8 @@ html, body { margin: 0; background: var(--page); color: var(--ink); font-family:
   .sicon { display: grid; }
   .site { padding: 12px 16px; }
   .site nav { display: none; }
+  .site-compact { display: none; }
+  .top[data-scrolled]::after { top: 100%; }
   .site-title { font-size: 16px; line-height: 22px; }
   .logo { width: 32px; height: 32px; font-size: 13px; }
   .canvas { padding: 12px 0 96px; }

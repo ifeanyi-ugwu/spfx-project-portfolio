@@ -56,6 +56,62 @@ const Icon = {
   )
 };
 
+function SiteNav(): React.ReactElement {
+  return (
+    <nav aria-label="Site">
+      {['Home', 'Portfolio', 'Documents', 'Team', 'News'].map((name) =>
+        name === 'Portfolio' ? (
+          <a key={name} href="#" className="on" aria-current="page" onClick={(e) => e.preventDefault()}>
+            {name}
+          </a>
+        ) : (
+          <a key={name} href="#" data-tip="Not part of this demo" onClick={(e) => e.preventDefault()}>
+            {name}
+          </a>
+        )
+      )}
+    </nav>
+  );
+}
+
+/**
+ * Watches the page scroll for the chrome: whether the full site header has gone under the
+ * suite bar, and whether the reader is scrolling down (the Demo button gets out of the way).
+ */
+function useScrollChrome(siteRef: React.RefObject<HTMLElement>): { pastHeader: boolean; hideFab: boolean } {
+  const [pastHeader, setPastHeader] = React.useState(false);
+  const [hideFab, setHideFab] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = siteRef.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([entry]) => setPastHeader(!entry.isIntersecting), { rootMargin: '-48px 0px 0px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [siteRef]);
+
+  React.useEffect(() => {
+    let lastY = window.scrollY;
+    let idle = 0;
+    const onScroll = (): void => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      if (Math.abs(dy) < 4) return;
+      setHideFab(dy > 0 && y > 80);
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setHideFab(false), 900);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(idle);
+    };
+  }, []);
+
+  return { pastHeader, hideFab };
+}
+
 function Bench(): React.ReactElement {
   const [data, setData] = React.useState<MockScenario>((q.get('data') as MockScenario) || 'normal');
   const [saves, setSaves] = React.useState<MockSaves>((q.get('saves') as MockSaves) || 'succeed');
@@ -67,6 +123,8 @@ function Bench(): React.ReactElement {
   const [open, setOpen] = React.useState(q.get('demo') === 'open');
   const fabRef = React.useRef<HTMLButtonElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
+  const siteRef = React.useRef<HTMLDivElement>(null);
+  const scroll = useScrollChrome(siteRef);
 
   React.useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -100,7 +158,7 @@ function Bench(): React.ReactElement {
 
   return (
     <>
-      <header className="top">
+      <header className="top" data-scrolled={scroll.pastHeader || undefined}>
         <div className="suite">
           <span className="waffle" aria-hidden="true">
             {Array.from({ length: 9 }, (_, i) => (
@@ -119,26 +177,20 @@ function Bench(): React.ReactElement {
             DO
           </span>
         </div>
-        <div className="site">
+        {/* Once the full site header scrolls away, a slim copy slides down under the suite bar. */}
+        <div className="site-compact" data-shown={scroll.pastHeader || undefined} aria-hidden={!scroll.pastHeader}>
           <span className="logo">DT</span>
-          <div className="site-meta">
-            <span className="site-title">Digital Transformation Office</span>
-            <nav aria-label="Site">
-              {['Home', 'Portfolio', 'Documents', 'Team', 'News'].map((name) =>
-                name === 'Portfolio' ? (
-                  <a key={name} href="#" className="on" aria-current="page" onClick={(e) => e.preventDefault()}>
-                    {name}
-                  </a>
-                ) : (
-                  <a key={name} href="#" data-tip="Not part of this demo" onClick={(e) => e.preventDefault()}>
-                    {name}
-                  </a>
-                )
-              )}
-            </nav>
-          </div>
+          <span className="site-title">Digital Transformation Office</span>
+          <SiteNav />
         </div>
       </header>
+      <div className="site" ref={siteRef}>
+        <span className="logo">DT</span>
+        <div className="site-meta">
+          <span className="site-title">Digital Transformation Office</span>
+          <SiteNav />
+        </div>
+      </div>
 
       <main className="canvas">
         <h1 className="page">Portfolio</h1>
@@ -169,6 +221,7 @@ function Bench(): React.ReactElement {
         ref={fabRef}
         type="button"
         className="fab"
+        data-away={(scroll.hideFab && !open) || undefined}
         aria-expanded={open}
         aria-controls="demo-panel"
         data-control="demo"
