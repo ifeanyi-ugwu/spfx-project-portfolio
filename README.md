@@ -21,7 +21,7 @@ Node 22 LTS.
 ```bash
 npm install
 npm run preview        # the web part on a stand-in page, against example data. No tenant needed.
-npm test               # build, lint and 39 unit tests
+npm test               # build, lint and 40 unit tests
 npm run build          # production bundle and sharepoint/solution/spfx-project-portfolio.sppkg
 ```
 
@@ -29,7 +29,7 @@ npm run build          # production bundle and sharepoint/solution/spfx-project-
 
 ### On a SharePoint page
 
-The SharePoint Online hosted workbench retires on 1 December 2026, so debugging happens on a real page.
+The SharePoint Online hosted workbench retired on 1 December 2026, so debugging happens on a real page.
 
 1. `npm start` (runs `heft start`, which serves the bundle from `https://localhost:4321`).
 2. Open any modern page in edit mode and add `?loadSPFX=true&debugManifestsFile=https://localhost:4321/temp/build/manifests.js`.
