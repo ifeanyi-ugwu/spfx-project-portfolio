@@ -85,6 +85,9 @@
 }
 
 .summary {
+  // The card's 1fr row stretches to match taller neighbours. Without this the clamped box grows
+  // and a third line shows under the ellipsis.
+  align-self: start;
   margin: 0;
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
