@@ -4,7 +4,7 @@ import '@pnp/sp/lists';
 import '@pnp/sp/items';
 import '@pnp/sp/site-users/web';
 import { IPerson, IProject, ProjectStatus } from '../models/IProject';
-import { IProjectListItem, mapListItem, personFromField, statusFromChoice, statusToChoice, etagOf } from '../models/mappers';
+import { IProjectListItem, mapListItem, personFromField, statusFromChoice, statusToChoice, etagOf, requireEtag } from '../models/mappers';
 import { ConflictError, IPortfolioService, ISaveResult, RequestError, ThrottledError } from './IPortfolioService';
 
 const SELECT = [
@@ -106,9 +106,10 @@ export class PortfolioService implements IPortfolioService {
   }
 
   public async setStatus(id: number, status: ProjectStatus, etag: string): Promise<ISaveResult> {
+    const ifMatch = requireEtag(etag);
     const item = this._list.items.getById(id);
     try {
-      await item.update({ Status: statusToChoice(status) }, etag);
+      await item.update({ Status: statusToChoice(status) }, ifMatch);
     } catch (err) {
       if ((err as IHttpLikeError).status === 412) {
         const now = await item.select('Status', 'Modified', 'Editor/Id', 'Editor/Title', 'Editor/EMail').expand('Editor')<IProjectListItem>();

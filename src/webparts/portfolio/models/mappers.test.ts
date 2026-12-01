@@ -1,4 +1,4 @@
-import { clampPercent, dateOnly, mapListItem, statusFromChoice, statusToChoice } from './mappers';
+import { clampPercent, dateOnly, etagOf, mapListItem, requireEtag, statusFromChoice, statusToChoice } from './mappers';
 import { dueInfo } from '../utils/format';
 import { rubberBand, shouldDismiss, releaseVelocity } from '../motion/gesture';
 import { springCurve } from '../motion/spring';
@@ -48,6 +48,13 @@ describe('mappers', () => {
     expect(p).toMatchObject({ id: 7, status: 'AtRisk', phase: 'Build', percentComplete: 70, etag: '"5"', isFollowing: true });
     expect(p.owner.displayName).toBe('Priya Raman');
     expect(p.url).toBe('/sites/dto/Lists/Projects/DispForm.aspx?ID=7');
+  });
+
+  it('never falls back to the overwrite-anything ETag', () => {
+    expect(etagOf({ Id: 1, Title: 'x', Modified: '2026-11-27T10:00:00Z' })).toBe('');
+    expect(() => requireEtag('')).toThrow(/version tag/);
+    expect(() => requireEtag('*')).toThrow(/version tag/);
+    expect(requireEtag('"5"')).toBe('"5"');
   });
 
   it('shows an unassigned owner rather than crashing', () => {

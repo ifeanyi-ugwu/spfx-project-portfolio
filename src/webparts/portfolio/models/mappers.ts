@@ -60,8 +60,20 @@ export function clampPercent(n: number | null | undefined): number {
   return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
+/** The item's version tag, or '' when the response carried none. Never '*': that would save over anyone's change. */
 export function etagOf(item: IProjectListItem): string {
-  return item['odata.etag'] || item['@odata.etag'] || (item.__metadata && item.__metadata.etag) || '*';
+  return item['odata.etag'] || item['@odata.etag'] || (item.__metadata && item.__metadata.etag) || '';
+}
+
+/**
+ * Guards a save. Without an ETag the If-Match check can't catch a colleague's edit, so the save
+ * stops instead of quietly overwriting. A refresh loads the item again with its tag.
+ */
+export function requireEtag(etag: string | undefined): string {
+  if (!etag || etag === '*') {
+    throw new Error('This project loaded without a version tag, so the save was stopped rather than risk overwriting a colleague\'s change. Refresh and try again.');
+  }
+  return etag;
 }
 
 export function mapListItem(item: IProjectListItem, followedIds: Set<number>, listUrl?: string): IProject {
